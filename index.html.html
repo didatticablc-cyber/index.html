@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLC Business Learning Centre SA — Competenze che contano.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --red: #C8102E;
+    --red-dark: #a00d24;
+    --warm-white: #F5F3EE;
+    --steel: #2A5298;
+    --slate: #8A96A3;
+    --white: #ffffff;
+    --text-light: #c8d0d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--warm-white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(11,31,58,0.1);
+    padding: 0 5%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .nav-logo .l-red { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  .btn-nav {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .btn-nav:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 5% 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(200,16,46,0.08) 100%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+  }
+
+  /* decorative vertical bar */
+  .hero-vbar {
+    position: absolute;
+    left: 3.5%;
+    top: 12%;
+    bottom: 12%;
+    width: 3px;
+    background: var(--red);
+    border-radius: 3px;
+    opacity: 0.7;
+  }
+
+  .hero-inner {
+    max-width: 640px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--white);
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--red); }
+
+  .hero-sub {
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 15px 30px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,16,46,0.35);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 15px 30px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: border-color .2s, background .2s, transform .15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-2px);
+  }
+
+  .hero-iso {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .iso-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--white);
+    border-bottom: 1px solid rgba(11,31,58,0.08);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .trust-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    flex-shrink: 0;
+  }
+
+  .trust-sep { color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+  .trust-item {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    flex-shrink: 0;
+    opacity: 0.75;
+    transition: opacity .2s;
+  }
+  .trust-item:hover { opacity: 1; }
+
+  /* ── SECTION COMMONS ── */
+  .section {
+    padding: 90px 5%;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title span { color: var(--red); }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--slate);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ── CORSI ── */
+  .corsi-section { background: var(--warm-white); }
+
+  .corsi-header {
+    margin-bottom: 56px;
+  }
+
+  .corsi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .corso-card {
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid rgba(11,31,58,0.08);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: pointer;
+  }
+
+  .corso-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .3s ease;
+  }
+
+  .corso-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(11,31,58,0.12);
+    border-color: rgba(200,16,46,0.2);
+  }
+
+  .corso-card:hover::before { transform: scaleY(1); }
+
+  .corso-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+
+  .corso-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(11,31,58,0.06);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    transition: background .25s;
+  }
+
+  .corso-card:hover .corso-icon { background: rgba(200,16,46,0.08); }
+
+  .corso-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .corso-desc {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .corso-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--red);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap .2s;
+  }
+  .corso-card:hover .corso-link { gap: 10px; }
+
+  /* ── USP ── */
+  .usp-section {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .usp-section::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--red);
+    opacity: 0.6;
+  }
+
+  .usp-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .usp-left .section-title { color: var(--white); }
+  .usp-left .section-sub { color: rgba(255,255,255,0.55); }
+
+  .usp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .usp-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 28px 24px;
+    transition: background .25s, border-color .25s;
+  }
+  .usp-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(200,16,46,0.4);
+  }
+
+  .usp-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+
+  .usp-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .usp-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .test-section { background: var(--white); }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .test-card {
+    background: var(--warm-white);
+    border-radius: 8px;
+    border: 1px solid rgba(11,31,58,0.07);
+    padding: 32px 28px;
+    position: relative;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .test-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(11,31,58,0.09);
+  }
+
+  .test-quote {
+    font-size: 28px;
+    color: var(--red);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .test-text {
+    font-size: 15px;
+    color: var(--navy);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .test-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .test-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .test-role {
+    font-size: 12px;
+    color: var(--slate);
+    margin-top: 2px;
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--red);
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 32px;
+  }
+
+  .stat-item {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    padding: 0 16px;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--red);
+    padding: 96px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 4px;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .cta-banner::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 4px;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .cta-banner h2 {
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-banner p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--red);
+    border: none;
+    padding: 15px 36px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: transform .15s, box-shadow .2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 64px 5% 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand .logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  .footer-brand .logo-text span { color: var(--red); }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    max-width: 280px;
+    margin-bottom: 20px;
+  }
+
+  .footer-iso {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .footer-contact-icon {
+    color: var(--red);
+    font-size: 15px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .footer-contact-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  .footer-contact-text a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-contact-text a:hover { color: var(--white); }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-inner { animation: fadeUp .7s ease both; }
+  .hero-inner > * { animation: fadeUp .7s ease both; }
+  .hero-inner .hero-eyebrow { animation-delay: .1s; }
+  .hero-inner h1 { animation-delay: .2s; }
+  .hero-inner .hero-sub { animation-delay: .3s; }
+  .hero-inner .hero-ctas { animation-delay: .4s; }
+  .hero-inner .hero-iso { animation-delay: .5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .usp-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { letter-spacing: -1px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .usp-grid { grid-template-columns: 1fr; }
+    .trust-bar { gap: 18px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 20px; }
+    .stat-item:last-child { border-bottom: none; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* Mobile nav overlay */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    z-index: 200;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: color .2s;
+  }
+  .mobile-nav a:hover { color: var(--red); }
+  .mobile-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 32px;
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">×</button>
+  <a href="#">Corsi</a>
+  <a href="#">Aziende</a>
+  <a href="#">Chi siamo</a>
+  <a href="#">Contatti</a>
+  <a href="#" class="btn-nav" style="font-size:16px; padding:14px 32px;">Iscriviti →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">B<span class="l-red">L</span>C</a>
+  <ul class="nav-links">
+    <li><a href="#">Corsi</a></li>
+    <li><a href="#">Aziende</a></li>
+    <li><a href="#">Chi siamo</a></li>
+    <li><a href="#">Contatti</a></li>
+  </ul>
+  <a href="#" class="btn-nav">Iscriviti →</a>
+  <div class="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-vbar"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Formazione · Lugano, Ticino</p>
+    <h1>Competenze<br>che <span>contano.</span></h1>
+    <p class="hero-sub">Corsi certificati AI, lingue, contabilità e gestione crisi. Dal 2007 formiamo i professionisti del Canton Ticino.</p>
+    <div class="hero-ctas">
+      <a href="#corsi" class="btn-primary">Scopri i corsi →</a>
+      <a href="#contatti" class="btn-secondary">Richiedi info</a>
+    </div>
+    <div class="hero-iso">
+      <span class="iso-badge">ISO 21001:2019</span>
+      <span style="font-size:13px; color:rgba(255,255,255,0.35);">Formazione professionale certificata</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label">Formano con BLC:</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Farmacie</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Banche</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Ospedali</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Uffici Federali</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Studi Legali</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">Assicurazioni</span>
+  <span class="trust-sep">·</span>
+  <span class="trust-item">PMI Ticinesi</span>
+</div>
+
+<!-- STATISTICHE -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">17+</div>
+    <div class="stat-label">Anni di esperienza</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.200+</div>
+    <div class="stat-label">Professionisti formati</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Tasso di soddisfazione</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">ISO</div>
+    <div class="stat-label">21001:2019 Certificato</div>
+  </div>
+</div>
+
+<!-- CORSI -->
+<section class="section corsi-section" id="corsi">
+  <div class="corsi-header animate-in">
+    <p class="section-eyebrow">Offerta Formativa</p>
+    <h2 class="section-title">I corsi <span>in evidenza.</span></h2>
+    <p class="section-sub">Quattro macro-aree di specializzazione per far crescere persone e organizzazioni nel contesto professionale ticinese e svizzero.</p>
+  </div>
+  <div class="corsi-grid">
+    <div class="corso-card animate-in">
+      <div class="corso-num">01</div>
+      <div class="corso-icon">🤖</div>
+      <h3 class="corso-title">AI per Professionisti</h3>
+      <p class="corso-desc">ChatGPT, Copilot e strumenti AI applicati al lavoro quotidiano. Dalle basi all'automazione avanzata per aumentare produttività e competitività.</p>
+      <a href="#" class="corso-link">Scopri il corso →</a>
+    </div>
+    <div class="corso-card animate-in">
+      <div class="corso-num">02</div>
+      <div class="corso-icon">🌐</div>
+      <h3 class="corso-title">Lingue Professionali</h3>
+      <p class="corso-desc">Inglese, tedesco e francese per il business. Corsi modulari con focus sulla comunicazione professionale scritta e orale nel contesto aziendale.</p>
+      <a href="#" class="corso-link">Scopri il corso →</a>
+    </div>
+    <div class="corso-card animate-in">
+      <div class="corso-num">03</div>
+      <div class="corso-icon">⚡</div>
+      <h3 class="corso-title">Gestione Micro-Crisi</h3>
+      <p class="corso-desc">Metodologie pratiche per affrontare situazioni di crisi in azienda. Comunicazione, decisione rapida e gestione dello stress in contesti ad alta pressione.</p>
+      <a href="#" class="corso-link">Scopri il corso →</a>
+    </div>
+    <div class="corso-card animate-in">
+      <div class="corso-num">04</div>
+      <div class="corso-icon">📊</div>
+      <h3 class="corso-title">Contabilità e Finanza</h3>
+      <p class="corso-desc">Dal piano dei conti alla chiusura di bilancio. Corsi per contabili, responsabili amministrativi e imprenditori che vogliono padroneggiare la gestione finanziaria.</p>
+      <a href="#" class="corso-link">Scopri il corso →</a>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section class="section usp-section">
+  <div class="usp-inner">
+    <div class="usp-left animate-in">
+      <p class="section-eyebrow">Perché scegliere BLC</p>
+      <h2 class="section-title" style="color:var(--white);">La differenza<br><span>che si sente.</span></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5); margin-top:16px;">Non siamo una grande scuola anonima. Siamo un centro specializzato nel Canton Ticino con una reputazione costruita corso per corso, professionista per professionista.</p>
+    </div>
+    <div class="usp-grid animate-in">
+      <div class="usp-card">
+        <div class="usp-num">01</div>
+        <div class="usp-title">Docenti attivi</div>
+        <p class="usp-desc">Tutti i nostri formatori lavorano nel campo che insegnano. Nessuna teoria fine a se stessa.</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-num">02</div>
+        <div class="usp-title">Classi piccole</div>
+        <p class="usp-desc">Max 12 partecipanti per classe. Ogni persona riceve attenzione e feedback personalizzati.</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-num">03</div>
+        <div class="usp-title">ISO 21001:2019</div>
+        <p class="usp-desc">Unico standard internazionale per le organizzazioni formative. Qualità verificata e garantita.</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-num">04</div>
+        <div class="usp-title">Pratica reale</div>
+        <p class="usp-desc">Esercizi su casi aziendali ticinesi e svizzeri. Quello che si impara si applica il giorno dopo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section test-section">
+  <div class="animate-in">
+    <p class="section-eyebrow">Testimonianze</p>
+    <h2 class="section-title">Cosa dicono i <span>nostri clienti.</span></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card animate-in">
+      <div class="test-quote">"</div>
+      <p class="test-text">Il corso AI per Professionisti ha cambiato radicalmente il modo in cui lavoro. In tre settimane ho automatizzato attività che mi prendevano ore ogni giorno.</p>
+      <div class="test-author">
+        <div class="test-avatar">LR</div>
+        <div>
+          <div class="test-name">Luca Rossi</div>
+          <div class="test-role">Responsabile HR, Banca Stato del Cantone Ticino</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card animate-in">
+      <div class="test-quote">"</div>
+      <p class="test-text">La qualità ISO 21001 non è solo un timbro. Lo si sente nell'organizzazione, nei materiali, nel follow-up post-corso. BLC è una garanzia per la formazione aziendale.</p>
+      <div class="test-author">
+        <div class="test-avatar">SF</div>
+        <div>
+          <div class="test-name">Silvia Fontana</div>
+          <div class="test-role">Direttrice, Studio Legale Fontana & Associati, Lugano</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card animate-in">
+      <div class="test-quote">"</div>
+      <p class="test-text">Ho seguito il corso di Gestione Micro-Crisi durante un periodo di forte pressione in azienda. Gli strumenti appresi ci hanno aiutato concretamente ad uscirne.</p>
+      <div class="test-author">
+        <div class="test-avatar">MB</div>
+        <div>
+          <div class="test-name">Marco Bernasconi</div>
+          <div class="test-role">COO, Farmacia Bernasconi SA, Bellinzona</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contatti">
+  <h2>Pronto a fare il<br>prossimo passo?</h2>
+  <p>Scopri tutti i corsi disponibili o contattaci per una proposta formativa personalizzata per la tua azienda.</p>
+  <a href="mailto:training@blc-sa.ch" class="btn-white">Richiedi informazioni →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">B<span>L</span>C</div>
+      <p>Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007. Competenze che contano, risultati che si vedono.</p>
+      <span class="footer-iso">ISO 21001:2019 Certified</span>
+    </div>
+    <div class="footer-col">
+      <h4>Corsi</h4>
+      <ul>
+        <li><a href="#">AI per Professionisti</a></li>
+        <li><a href="#">Lingue Professionali</a></li>
+        <li><a href="#">Gestione Micro-Crisi</a></li>
+        <li><a href="#">Contabilità e Finanza</a></li>
+        <li><a href="#">Tutti i corsi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contatti</h4>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">🌐</span>
+        <div class="footer-contact-text"><a href="https://blc-sa.ch" target="_blank">blc-sa.ch</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">✉</span>
+        <div class="footer-contact-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📞</span>
+        <div class="footer-contact-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📍</span>
+        <div class="footer-contact-text">Via P. F. Mola n. 11<br>CH-6877 Coldrerio</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 BLC Business Learning Centre SA — Tutti i diritti riservati</p>
+    <p>Lugano, Canton Ticino · Svizzera · ISO 21001:2019</p>
+  </div>
+</footer>
+
+<script>
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
