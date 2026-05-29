@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLC Business Learning Centre SA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0B1F3A; --red:#C8102E; --red-dark:#a00d24;
+  --warm:#F5F3EE; --steel:#2A5298; --slate:#8A96A3;
+  --white:#ffffff; --light-text:rgba(255,255,255,0.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--warm);color:var(--navy);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(11,31,58,0.1);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:22px;font-weight:700;color:var(--navy);letter-spacing:-0.5px;text-decoration:none;cursor:pointer}
+.nav-logo .r{color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--navy);letter-spacing:.02em;cursor:pointer;transition:color .2s;padding-bottom:2px;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--red);border-bottom-color:var(--red)}
+.btn-nav{background:var(--red);color:#fff;border:none;padding:10px 22px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;border-radius:4px;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none}
+.btn-nav:hover{background:var(--red-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
+
+/* ── MOBILE NAV ── */
+.mob-nav{display:none;position:fixed;inset:0;background:var(--navy);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mob-nav.open{display:flex}
+.mob-nav a{font-size:24px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer;transition:color .2s}
+.mob-nav a:hover{color:var(--red)}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;font-size:32px;color:#fff;font-weight:300;line-height:1}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── BUTTONS ── */
+.btn-primary{background:var(--red);color:#fff;border:none;padding:14px 28px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;border-radius:4px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,16,46,.3)}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid rgba(11,31,58,.3);padding:14px 28px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;border-radius:4px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--red);border:none;padding:14px 32px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;border-radius:4px;cursor:pointer;transition:transform .15s,box-shadow .2s;text-decoration:none;display:inline-block}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);padding:14px 28px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;border-radius:4px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.08);transform:translateY(-2px)}
+
+/* ── SECTION UTILS ── */
+.section{padding:90px 5%}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.sec-title{font-size:clamp(32px,3.5vw,48px);font-weight:700;color:var(--navy);letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+.sec-title span{color:var(--red)}
+.sec-sub{font-size:17px;color:var(--slate);line-height:1.7;max-width:560px}
+
+/* ── HERO (HOME) ── */
+.hero{background:var(--navy);min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 5%}
+.hero::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--red)}
+.hero-vbar{position:absolute;left:3.5%;top:12%;bottom:12%;width:3px;background:var(--red);border-radius:3px;opacity:.7}
+.hero-inner{max-width:640px;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:700;line-height:1;color:#fff;letter-spacing:-2px;margin-bottom:24px}
+.hero h1 span{color:var(--red)}
+.hero-sub{font-size:19px;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:40px;max-width:480px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.iso-pill{margin-top:48px;display:flex;align-items:center;gap:10px}
+.iso-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:3px;padding:6px 12px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:#fff;border-bottom:1px solid rgba(11,31,58,.08);padding:20px 5%;display:flex;align-items:center;gap:28px;overflow-x:auto;white-space:nowrap}
+.trust-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);flex-shrink:0}
+.trust-sep{color:var(--red);font-weight:700;flex-shrink:0}
+.trust-item{font-size:13px;font-weight:500;color:var(--navy);opacity:.7;flex-shrink:0;transition:opacity .2s}
+.trust-item:hover{opacity:1}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--red);padding:48px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.stat-item{text-align:center;border-right:1px solid rgba(255,255,255,.2);padding:0 16px}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:42px;font-weight:700;color:#fff;letter-spacing:-2px;line-height:1;margin-bottom:6px}
+.stat-label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* ── CARDS GRID ── */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:52px}
+.card{background:#fff;border-radius:8px;border:1px solid rgba(11,31,58,.08);padding:36px 30px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+.card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(11,31,58,.12);border-color:rgba(200,16,46,.2)}
+.card:hover::before{transform:scaleY(1)}
+.card-num{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);margin-bottom:16px}
+.card-icon{width:48px;height:48px;background:rgba(11,31,58,.06);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:22px;transition:background .25s}
+.card:hover .card-icon{background:rgba(200,16,46,.08)}
+.card-title{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.3px;margin-bottom:10px}
+.card-desc{font-size:14px;color:var(--slate);line-height:1.7;margin-bottom:24px}
+.card-link{font-size:13px;font-weight:600;color:var(--red);text-decoration:none;letter-spacing:.05em;display:flex;align-items:center;gap:6px;transition:gap .2s;cursor:pointer}
+.card:hover .card-link{gap:10px}
+
+/* ── USP BLOCK ── */
+.usp-block{background:var(--navy);position:relative;overflow:hidden}
+.usp-block::before{content:'';position:absolute;right:0;top:0;width:4px;height:100%;background:var(--red);opacity:.6}
+.usp-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.usp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.usp-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:28px 24px;transition:background .25s,border-color .25s}
+.usp-card:hover{background:rgba(255,255,255,.09);border-color:rgba(200,16,46,.4)}
+.usp-num{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--red);margin-bottom:8px}
+.usp-title{font-size:16px;font-weight:600;color:#fff;margin-bottom:6px}
+.usp-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.65}
+
+/* ── TESTIMONIALS ── */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:52px}
+.test-card{background:var(--warm);border-radius:8px;border:1px solid rgba(11,31,58,.07);padding:32px 28px;transition:transform .25s,box-shadow .25s}
+.test-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(11,31,58,.09)}
+.test-q{font-size:36px;color:var(--red);font-weight:700;line-height:1;margin-bottom:14px}
+.test-text{font-size:15px;color:var(--navy);line-height:1.7;margin-bottom:22px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.test-name{font-size:14px;font-weight:600;color:var(--navy)}
+.test-role{font-size:12px;color:var(--slate);margin-top:2px}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--red);padding:96px 5%;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:rgba(255,255,255,.3)}
+.cta-banner::after{content:'';position:absolute;right:0;top:0;width:4px;height:100%;background:rgba(255,255,255,.3)}
+.cta-banner h2{font-size:clamp(28px,4vw,50px);font-weight:700;color:#fff;letter-spacing:-1.5px;line-height:1.1;margin-bottom:18px}
+.cta-banner p{font-size:17px;color:rgba(255,255,255,.75);margin-bottom:36px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.6}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:64px 5% 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.5px;margin-bottom:14px}
+.footer-logo span{color:var(--red)}
+.footer-desc{font-size:14px;color:rgba(255,255,255,.4);line-height:1.7;max-width:280px;margin-bottom:18px}
+.footer-iso{display:inline-block;border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:5px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s;cursor:pointer}
+.footer-col ul li a:hover{color:#fff}
+.fci{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.fci-icon{color:var(--red);font-size:15px;margin-top:2px;flex-shrink:0}
+.fci-text{font-size:13px;color:rgba(255,255,255,.5);line-height:1.5}
+.fci-text a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.fci-text a:hover{color:#fff}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.28)}
+
+/* ── PAGE HERO INNER ── */
+.page-hero{background:var(--navy);padding:100px 5% 80px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--red)}
+.page-hero-vbar{position:absolute;left:3.5%;top:10%;bottom:10%;width:3px;background:var(--red);border-radius:3px;opacity:.6}
+.page-hero h1{font-size:clamp(38px,5vw,64px);font-weight:700;color:#fff;letter-spacing:-2px;line-height:1.05;margin-bottom:20px}
+.page-hero h1 span{color:var(--red)}
+.page-hero p{font-size:18px;color:rgba(255,255,255,.6);line-height:1.65;max-width:520px}
+
+/* ── CORSI PAGE ── */
+.filter-bar{background:#fff;padding:20px 5%;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(11,31,58,.08)}
+.filter-btn{background:transparent;border:1.5px solid rgba(11,31,58,.15);border-radius:20px;padding:7px 18px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+.corso-full-card{background:#fff;border-radius:8px;border:1px solid rgba(11,31,58,.08);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.corso-full-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,31,58,.1)}
+.corso-card-top{background:var(--navy);padding:32px 28px;position:relative}
+.corso-card-top .cat-badge{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.corso-card-top h3{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:8px}
+.corso-card-top p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6}
+.corso-card-body{padding:28px}
+.corso-meta{display:flex;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.corso-meta-item{font-size:13px;color:var(--slate);display:flex;align-items:center;gap:6px}
+.corso-meta-item strong{color:var(--navy);font-weight:600}
+.corso-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tag{background:rgba(11,31,58,.06);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--navy)}
+.corsi-full-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
+
+/* ── AZIENDE PAGE ── */
+.sector-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+.sector-card{background:#fff;border-radius:8px;border:1px solid rgba(11,31,58,.08);padding:28px 24px;text-align:center;transition:transform .25s,box-shadow .25s}
+.sector-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(11,31,58,.1)}
+.sector-icon{font-size:36px;margin-bottom:14px}
+.sector-name{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.sector-desc{font-size:13px;color:var(--slate);line-height:1.6}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:40px}
+.process-step{background:var(--navy);padding:36px 28px;position:relative;border-right:1px solid rgba(255,255,255,.08)}
+.process-step:last-child{border-right:none}
+.process-num{font-size:48px;font-weight:700;color:var(--red);opacity:.4;line-height:1;margin-bottom:14px}
+.process-title{font-size:17px;font-weight:600;color:#fff;margin-bottom:8px}
+.process-desc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65}
+
+/* ── CHI SIAMO PAGE ── */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:40px}
+.team-card{background:#fff;border-radius:8px;border:1px solid rgba(11,31,58,.08);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(11,31,58,.1)}
+.team-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:#fff;letter-spacing:-2px}
+.team-info{padding:24px}
+.team-name{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.team-role{font-size:13px;color:var(--red);font-weight:600;margin-bottom:10px}
+.team-bio{font-size:13px;color:var(--slate);line-height:1.65}
+.timeline{margin-top:40px;position:relative}
+.timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:rgba(11,31,58,.1)}
+.tl-item{display:flex;gap:28px;margin-bottom:36px;position:relative}
+.tl-dot{width:48px;height:48px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;z-index:1}
+.tl-content h4{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.tl-content p{font-size:14px;color:var(--slate);line-height:1.6}
+.tl-year{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.1em;margin-bottom:4px}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+.value-card{padding:32px 26px;border-radius:8px;border:1px solid rgba(11,31,58,.08);background:#fff;transition:transform .25s,box-shadow .25s}
+.value-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(11,31,58,.08)}
+.value-icon{font-size:32px;margin-bottom:16px}
+.value-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.value-desc{font-size:13px;color:var(--slate);line-height:1.65}
+
+/* ── CONTATTI PAGE ── */
+.contatti-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+.contact-info-block{margin-bottom:32px}
+.contact-info-block h3{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(11,31,58,.08)}
+.ci-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ci-icon{width:40px;height:40px;background:rgba(200,16,46,.08);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ci-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:3px}
+.ci-value{font-size:15px;font-weight:500;color:var(--navy)}
+.ci-value a{color:var(--navy);text-decoration:none;transition:color .2s}
+.ci-value a:hover{color:var(--red)}
+.form-card{background:#fff;border-radius:10px;border:1px solid rgba(11,31,58,.08);padding:40px}
+.form-card h3{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.3px;margin-bottom:6px}
+.form-card p{font-size:14px;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid rgba(11,31,58,.15);border-radius:5px;font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--navy);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-success{display:none;background:rgba(11,31,58,.04);border:1px solid rgba(11,31,58,.1);border-radius:6px;padding:20px;text-align:center;margin-top:16px}
+.form-success.show{display:block}
+.map-placeholder{background:var(--navy);border-radius:8px;height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-top:32px}
+.map-placeholder p{color:rgba(255,255,255,.5);font-size:14px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.ani{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.ani.in{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .usp-inner{grid-template-columns:1fr;gap:36px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .contatti-layout{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .footer-top{grid-template-columns:1fr}
+  .usp-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:18px}
+  .stat-item:last-child{border-bottom:none}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .process-grid{grid-template-columns:1fr}
+  .process-step{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" onclick="closeMob()">×</button>
+  <a onclick="nav('corsi');closeMob()">Corsi</a>
+  <a onclick="nav('aziende');closeMob()">Aziende</a>
+  <a onclick="nav('chisiamo');closeMob()">Chi siamo</a>
+  <a onclick="nav('contatti');closeMob()">Contatti</a>
+  <a onclick="nav('contatti');closeMob()" class="btn-nav" style="font-size:16px;padding:14px 32px;">Iscriviti →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" onclick="nav('home')">B<span class="r">L</span>C</a>
+  <ul class="nav-links">
+    <li><a id="nl-corsi" onclick="nav('corsi')">Corsi</a></li>
+    <li><a id="nl-aziende" onclick="nav('aziende')">Aziende</a></li>
+    <li><a id="nl-chisiamo" onclick="nav('chisiamo')">Chi siamo</a></li>
+    <li><a id="nl-contatti" onclick="nav('contatti')">Contatti</a></li>
+  </ul>
+  <a class="btn-nav" onclick="nav('contatti')">Iscriviti →</a>
+  <div class="hamburger" onclick="openMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══════════ PAGE: HOME ═══════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-vbar"></div>
+    <div class="hero-inner">
+      <p class="eyebrow" style="color:var(--red)">Formazione · Lugano, Ticino</p>
+      <h1>Competenze<br>che <span>contano.</span></h1>
+      <p class="hero-sub">Corsi certificati AI, lingue, contabilità e gestione crisi. Dal 2007 formiamo i professionisti del Canton Ticino.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" onclick="nav('corsi')">Scopri i corsi →</a>
+        <a class="btn-ghost" onclick="nav('contatti')">Richiedi info</a>
+      </div>
+      <div class="iso-pill">
+        <span class="iso-badge">ISO 21001:2019</span>
+        <span style="font-size:13px;color:rgba(255,255,255,.35)">Formazione professionale certificata</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <span class="trust-label">Formano con BLC:</span>
+    <span class="trust-sep">·</span>
+    <span class="trust-item">Farmacie</span><span class="trust-sep">·</span>
+    <span class="trust-item">Banche</span><span class="trust-sep">·</span>
+    <span class="trust-item">Ospedali</span><span class="trust-sep">·</span>
+    <span class="trust-item">Uffici Federali</span><span class="trust-sep">·</span>
+    <span class="trust-item">Studi Legali</span><span class="trust-sep">·</span>
+    <span class="trust-item">PMI Ticinesi</span>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">17+</div><div class="stat-label">Anni di esperienza</div></div>
+    <div class="stat-item"><div class="stat-num">4.200+</div><div class="stat-label">Professionisti formati</div></div>
+    <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Tasso di soddisfazione</div></div>
+    <div class="stat-item"><div class="stat-num">ISO</div><div class="stat-label">21001:2019 Certificato</div></div>
+  </div>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="ani">
+      <p class="eyebrow">Offerta Formativa</p>
+      <h2 class="sec-title">I corsi <span>in evidenza.</span></h2>
+      <p class="sec-sub">Quattro macro-aree per far crescere persone e organizzazioni nel contesto professionale ticinese.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card ani" onclick="nav('corsi')"><div class="card-num">01</div><div class="card-icon">🤖</div><h3 class="card-title">AI per Professionisti</h3><p class="card-desc">ChatGPT, Copilot e strumenti AI applicati al lavoro quotidiano per aumentare produttività.</p><span class="card-link">Scopri →</span></div>
+      <div class="card ani" onclick="nav('corsi')"><div class="card-num">02</div><div class="card-icon">🌐</div><h3 class="card-title">Lingue Professionali</h3><p class="card-desc">Inglese, tedesco e francese per il business con focus sulla comunicazione aziendale.</p><span class="card-link">Scopri →</span></div>
+      <div class="card ani" onclick="nav('corsi')"><div class="card-num">03</div><div class="card-icon">⚡</div><h3 class="card-title">Gestione Micro-Crisi</h3><p class="card-desc">Metodologie pratiche per affrontare situazioni di crisi in azienda con strumenti concreti.</p><span class="card-link">Scopri →</span></div>
+      <div class="card ani" onclick="nav('corsi')"><div class="card-num">04</div><div class="card-icon">📊</div><h3 class="card-title">Contabilità e Finanza</h3><p class="card-desc">Dal piano dei conti alla chiusura di bilancio per professionisti e imprenditori.</p><span class="card-link">Scopri →</span></div>
+    </div>
+  </section>
+
+  <section class="section usp-block">
+    <div class="usp-inner">
+      <div class="ani">
+        <p class="eyebrow">Perché scegliere BLC</p>
+        <h2 class="sec-title" style="color:#fff">La differenza<br><span>che si sente.</span></h2>
+        <p class="sec-sub" style="color:rgba(255,255,255,.5);margin-top:16px">Non siamo una grande scuola anonima. Siamo un centro specializzato nel Ticino con una reputazione costruita corso per corso.</p>
+        <div style="margin-top:28px"><a class="btn-primary" onclick="nav('chisiamo')">Chi siamo →</a></div>
+      </div>
+      <div class="usp-grid ani">
+        <div class="usp-card"><div class="usp-num">01</div><div class="usp-title">Docenti attivi</div><p class="usp-desc">Formatori che lavorano nel campo che insegnano. Nessuna teoria fine a se stessa.</p></div>
+        <div class="usp-card"><div class="usp-num">02</div><div class="usp-title">Classi piccole</div><p class="usp-desc">Max 12 partecipanti. Attenzione e feedback personalizzati per ogni corsista.</p></div>
+        <div class="usp-card"><div class="usp-num">03</div><div class="usp-title">ISO 21001:2019</div><p class="usp-desc">Standard internazionale per le organizzazioni formative. Qualità verificata.</p></div>
+        <div class="usp-card"><div class="usp-num">04</div><div class="usp-title">Pratica reale</div><p class="usp-desc">Esercizi su casi aziendali ticinesi. Quello che si impara si applica il giorno dopo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="ani">
+      <p class="eyebrow">Testimonianze</p>
+      <h2 class="sec-title">Cosa dicono i <span>nostri clienti.</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card ani"><div class="test-q">"</div><p class="test-text">Il corso AI ha cambiato radicalmente il modo in cui lavoro. In tre settimane ho automatizzato attività che mi prendevano ore ogni giorno.</p><div class="test-author"><div class="avatar">LR</div><div><div class="test-name">Luca Rossi</div><div class="test-role">Responsabile HR, Banca Stato del Cantone Ticino</div></div></div></div>
+      <div class="test-card ani"><div class="test-q">"</div><p class="test-text">La qualità ISO 21001 non è solo un timbro. Lo si sente nell'organizzazione, nei materiali, nel follow-up post-corso. BLC è una garanzia.</p><div class="test-author"><div class="avatar">SF</div><div><div class="test-name">Silvia Fontana</div><div class="test-role">Direttrice, Studio Legale Fontana & Associati, Lugano</div></div></div></div>
+      <div class="test-card ani"><div class="test-q">"</div><p class="test-text">Il corso Gestione Micro-Crisi ci ha aiutato concretamente in un periodo di forte pressione. Gli strumenti appresi si applicano subito.</p><div class="test-author"><div class="avatar">MB</div><div><div class="test-name">Marco Bernasconi</div><div class="test-role">COO, Farmacia Bernasconi SA, Bellinzona</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Pronto a fare il<br>prossimo passo?</h2>
+    <p>Scopri tutti i corsi o contattaci per una proposta formativa personalizzata per la tua azienda.</p>
+    <div class="cta-btns">
+      <a class="btn-white" onclick="nav('contatti')">Richiedi informazioni →</a>
+      <a class="btn-ghost" onclick="nav('corsi')" style="border-color:rgba(255,255,255,.4)">Vedi i corsi</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-logo">B<span>L</span>C</div><p class="footer-desc">Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007.</p><span class="footer-iso">ISO 21001:2019 Certified</span></div>
+      <div class="footer-col"><h4>Navigazione</h4><ul><li><a onclick="nav('corsi')">Corsi</a></li><li><a onclick="nav('aziende')">Aziende</a></li><li><a onclick="nav('chisiamo')">Chi siamo</a></li><li><a onclick="nav('contatti')">Contatti</a></li></ul></div>
+      <div class="footer-col"><h4>Contatti</h4>
+        <div class="fci"><span class="fci-icon">🌐</span><div class="fci-text"><a href="https://blc-sa.ch" target="_blank">blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">✉</span><div class="fci-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">📞</span><div class="fci-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div>
+        <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">Via P. F. Mola n. 11<br>CH-6877 Coldrerio</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 BLC Business Learning Centre SA</p><p>Lugano, Canton Ticino · ISO 21001:2019</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: CORSI ═══════════ -->
+<div class="page" id="page-corsi">
+  <div class="page-hero">
+    <div class="page-hero-vbar"></div>
+    <p class="eyebrow" style="color:var(--red)">Offerta Formativa 2025</p>
+    <h1>I nostri <span>corsi.</span></h1>
+    <p>Programmi certificati, docenti professionisti attivi, classi piccole. Formazione che produce risultati concreti nel lavoro quotidiano.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCorsi('tutti',this)">Tutti i corsi</button>
+    <button class="filter-btn" onclick="filterCorsi('ai',this)">AI & Digitale</button>
+    <button class="filter-btn" onclick="filterCorsi('lingue',this)">Lingue</button>
+    <button class="filter-btn" onclick="filterCorsi('crisi',this)">Gestione Crisi</button>
+    <button class="filter-btn" onclick="filterCorsi('finanza',this)">Finanza</button>
+  </div>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="corsi-full-grid" id="corsiGrid">
+
+      <div class="corso-full-card ani" data-cat="ai">
+        <div class="corso-card-top" style="background:#0B1F3A">
+          <div class="cat-badge">AI & Digitale</div>
+          <h3>AI per Professionisti</h3>
+          <p>Usare ChatGPT, Copilot e strumenti AI per ottimizzare il lavoro quotidiano e automatizzare i processi ripetitivi.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>2 giorni</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 12</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong> / Online</div>
+          </div>
+          <div class="corso-tags"><span class="tag">ChatGPT</span><span class="tag">Copilot</span><span class="tag">Automazione</span><span class="tag">Prompt Engineering</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+      <div class="corso-full-card ani" data-cat="ai">
+        <div class="corso-card-top" style="background:#1a3a5c">
+          <div class="cat-badge">AI & Digitale</div>
+          <h3>AI per Manager</h3>
+          <p>Strategie di implementazione dell'AI in azienda. Come guidare il cambiamento e misurare il ROI degli strumenti digitali.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>1 giorno</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 10</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong></div>
+          </div>
+          <div class="corso-tags"><span class="tag">Strategia AI</span><span class="tag">Change Management</span><span class="tag">ROI</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+      <div class="corso-full-card ani" data-cat="lingue">
+        <div class="corso-card-top" style="background:#2A5298">
+          <div class="cat-badge">Lingue Professionali</div>
+          <h3>Business English</h3>
+          <p>Inglese professionale per meeting, email, presentazioni e negoziazioni. Dal livello B1 al C1 con focus aziendale.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>20 ore</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 8</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong> / Online</div>
+          </div>
+          <div class="corso-tags"><span class="tag">B1→C1</span><span class="tag">Business writing</span><span class="tag">Presentazioni</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+      <div class="corso-full-card ani" data-cat="lingue">
+        <div class="corso-card-top" style="background:#2A5298">
+          <div class="cat-badge">Lingue Professionali</div>
+          <h3>Deutsch für den Beruf</h3>
+          <p>Tedesco professionale per il mercato svizzero e tedesco. Comunicazione scritta e orale nel contesto aziendale.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>20 ore</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 8</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong> / Online</div>
+          </div>
+          <div class="corso-tags"><span class="tag">A2→B2</span><span class="tag">Mercato CH-DE</span><span class="tag">Corrispondenza</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+      <div class="corso-full-card ani" data-cat="crisi">
+        <div class="corso-card-top" style="background:#7a1020">
+          <div class="cat-badge">Gestione Crisi</div>
+          <h3>Gestione Micro-Crisi</h3>
+          <p>Strumenti pratici per affrontare situazioni di crisi aziendali: comunicazione rapida, decisioni sotto pressione, gestione del team.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>2 giorni</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 12</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong></div>
+          </div>
+          <div class="corso-tags"><span class="tag">Crisis comm.</span><span class="tag">Decision making</span><span class="tag">Leadership</span><span class="tag">Stress management</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+      <div class="corso-full-card ani" data-cat="finanza">
+        <div class="corso-card-top" style="background:#1f3a1f">
+          <div class="cat-badge">Finanza & Contabilità</div>
+          <h3>Contabilità Base</h3>
+          <p>Piano dei conti, registrazioni contabili, IVA svizzera e chiusura di bilancio. Per PMI e responsabili amministrativi.</p>
+        </div>
+        <div class="corso-card-body">
+          <div class="corso-meta">
+            <div class="corso-meta-item">⏱ <strong>3 giorni</strong></div>
+            <div class="corso-meta-item">👥 <strong>Max 10</strong> partecipanti</div>
+            <div class="corso-meta-item">📍 <strong>Lugano</strong></div>
+          </div>
+          <div class="corso-tags"><span class="tag">IVA CH</span><span class="tag">Bilancio</span><span class="tag">PMI</span><span class="tag">Piano dei conti</span></div>
+          <a class="btn-primary" onclick="nav('contatti')" style="font-size:13px;padding:10px 20px">Iscriviti al corso →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Non trovi il corso giusto?</h2>
+    <p>Progettiamo percorsi formativi su misura per la tua azienda. Contattaci per una consulenza gratuita.</p>
+    <a class="btn-white" onclick="nav('contatti')">Richiedi un corso personalizzato →</a>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-logo">B<span>L</span>C</div><p class="footer-desc">Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007.</p><span class="footer-iso">ISO 21001:2019 Certified</span></div>
+      <div class="footer-col"><h4>Navigazione</h4><ul><li><a onclick="nav('home')">Home</a></li><li><a onclick="nav('aziende')">Aziende</a></li><li><a onclick="nav('chisiamo')">Chi siamo</a></li><li><a onclick="nav('contatti')">Contatti</a></li></ul></div>
+      <div class="footer-col"><h4>Contatti</h4>
+        <div class="fci"><span class="fci-icon">✉</span><div class="fci-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">📞</span><div class="fci-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div>
+        <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">Via P. F. Mola n. 11, CH-6877 Coldrerio</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 BLC Business Learning Centre SA</p><p>Lugano, Canton Ticino · ISO 21001:2019</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: AZIENDE ═══════════ -->
+<div class="page" id="page-aziende">
+  <div class="page-hero">
+    <div class="page-hero-vbar"></div>
+    <p class="eyebrow" style="color:var(--red)">Formazione B2B</p>
+    <h1>Per le <span>aziende.</span></h1>
+    <p>Percorsi formativi personalizzati per organizzazioni del Canton Ticino e della Svizzera italiana. Dalla singola giornata al programma annuale.</p>
+  </div>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="ani">
+      <p class="eyebrow">Settori Clienti</p>
+      <h2 class="sec-title">Chi si <span>fida di noi.</span></h2>
+      <p class="sec-sub">Lavoriamo con organizzazioni private e pubbliche di ogni dimensione nel Canton Ticino.</p>
+    </div>
+    <div class="sector-grid">
+      <div class="sector-card ani"><div class="sector-icon">🏥</div><div class="sector-name">Sanità</div><div class="sector-desc">Ospedali, cliniche e strutture sanitarie del Ticino per formazione amministrativa e comunicazione.</div></div>
+      <div class="sector-card ani"><div class="sector-icon">🏦</div><div class="sector-name">Banche & Finanza</div><div class="sector-desc">Istituti bancari e fiduciari per aggiornamento normativo, lingue e competenze digitali.</div></div>
+      <div class="sector-card ani"><div class="sector-icon">💊</div><div class="sector-name">Farmacie</div><div class="sector-desc">Catene e farmacie indipendenti per formazione su AI, gestione e lingue professionali.</div></div>
+      <div class="sector-card ani"><div class="sector-icon">🏛️</div><div class="sector-name">Uffici Federali</div><div class="sector-desc">Amministrazioni pubbliche cantonali e federali per programmi di sviluppo professionale.</div></div>
+      <div class="sector-card ani"><div class="sector-icon">⚖️</div><div class="sector-name">Studi Legali</div><div class="sector-desc">Avvocati e notai per aggiornamento su competenze digitali, lingue e gestione crisi.</div></div>
+      <div class="sector-card ani"><div class="sector-icon">🏢</div><div class="sector-name">PMI Ticinesi</div><div class="sector-desc">Piccole e medie imprese per percorsi su misura che si adattano alle esigenze operative.</div></div>
+    </div>
+  </section>
+
+  <section class="section usp-block" style="padding:72px 5%">
+    <p class="eyebrow">Come Lavoriamo</p>
+    <h2 class="sec-title" style="color:#fff;margin-bottom:48px">Il nostro <span>processo.</span></h2>
+    <div class="process-grid">
+      <div class="process-step"><div class="process-num">01</div><div class="process-title">Analisi dei bisogni</div><p class="process-desc">Incontro conoscitivo per capire gli obiettivi formativi, il target e il contesto aziendale.</p></div>
+      <div class="process-step"><div class="process-num">02</div><div class="process-title">Proposta su misura</div><p class="process-desc">Elaboriamo un programma personalizzato con contenuti, modalità e calendario concordati.</p></div>
+      <div class="process-step"><div class="process-num">03</div><div class="process-title">Erogazione</div><p class="process-desc">Formazione in aula a Lugano, presso la vostra sede o in modalità online/ibrida.</p></div>
+      <div class="process-step"><div class="process-num">04</div><div class="process-title">Follow-up e report</div><p class="process-desc">Valutazione finale, attestati ISO e report dei risultati per HR e management.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="ani">
+      <p class="eyebrow">Vantaggi Aziendali</p>
+      <h2 class="sec-title">Perché scegliere BLC<br><span>per la tua azienda.</span></h2>
+    </div>
+    <div class="cards-grid" style="margin-top:40px">
+      <div class="card ani"><div class="card-icon">📋</div><h3 class="card-title">Attestati riconosciuti</h3><p class="card-desc">Certificazioni ISO 21001 valide per documentazione HR e sviluppo professionale del personale.</p></div>
+      <div class="card ani"><div class="card-icon">🗓️</div><h3 class="card-title">Calendario flessibile</h3><p class="card-desc">Corsi programmati su richiesta: weekend, sera, moduli intensivi o distribuiti nel tempo.</p></div>
+      <div class="card ani"><div class="card-icon">💼</div><h3 class="card-title">Contenuti su misura</h3><p class="card-desc">Adattiamo ogni programma al settore, al livello dei partecipanti e alle vostre procedure interne.</p></div>
+      <div class="card ani"><div class="card-icon">📊</div><h3 class="card-title">Report e KPI</h3><p class="card-desc">Misuriamo l'efficacia della formazione con report dettagliati per il vostro dipartimento HR.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Formiamo il tuo team.</h2>
+    <p>Contattaci per una consulenza gratuita e scopri come costruire il percorso formativo giusto per la tua organizzazione.</p>
+    <div class="cta-btns">
+      <a class="btn-white" onclick="nav('contatti')">Richiedi una consulenza →</a>
+      <a class="btn-ghost" onclick="nav('corsi')" style="border-color:rgba(255,255,255,.4)">Vedi i corsi</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-logo">B<span>L</span>C</div><p class="footer-desc">Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007.</p><span class="footer-iso">ISO 21001:2019 Certified</span></div>
+      <div class="footer-col"><h4>Navigazione</h4><ul><li><a onclick="nav('home')">Home</a></li><li><a onclick="nav('corsi')">Corsi</a></li><li><a onclick="nav('chisiamo')">Chi siamo</a></li><li><a onclick="nav('contatti')">Contatti</a></li></ul></div>
+      <div class="footer-col"><h4>Contatti</h4>
+        <div class="fci"><span class="fci-icon">✉</span><div class="fci-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">📞</span><div class="fci-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div>
+        <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">Via P. F. Mola n. 11, CH-6877 Coldrerio</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 BLC Business Learning Centre SA</p><p>Lugano, Canton Ticino · ISO 21001:2019</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: CHI SIAMO ═══════════ -->
+<div class="page" id="page-chisiamo">
+  <div class="page-hero">
+    <div class="page-hero-vbar"></div>
+    <p class="eyebrow" style="color:var(--red)">La nostra storia</p>
+    <h1>Chi <span>siamo.</span></h1>
+    <p>Dal 2007 formiamo professionisti e aziende nel Canton Ticino con un approccio pratico, certificato e profondamente radicato nel territorio.</p>
+  </div>
+
+  <section class="section" style="background:#fff">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center" class="ani">
+      <div>
+        <p class="eyebrow">La nostra missione</p>
+        <h2 class="sec-title">Competenze <span>reali.</span></h2>
+        <p style="font-size:16px;color:var(--slate);line-height:1.75;margin-bottom:20px">BLC Business Learning Centre SA nasce a Lugano nel 2007 con una convinzione semplice: la formazione professionale deve produrre risultati concreti, non solo certificati.</p>
+        <p style="font-size:16px;color:var(--slate);line-height:1.75;margin-bottom:20px">In 17 anni abbiamo formato oltre 4.200 professionisti in Canton Ticino, costruendo una reputazione basata sulla qualità dei contenuti, sulla competenza dei docenti e sul rispetto del tempo dei partecipanti.</p>
+        <p style="font-size:16px;color:var(--slate);line-height:1.75">La certificazione ISO 21001:2019 non è un punto di arrivo, ma una promessa quotidiana di qualità verificata e miglioramento continuo.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--navy);border-radius:8px;padding:28px;text-align:center"><div style="font-size:42px;font-weight:700;color:var(--red);letter-spacing:-1px">2007</div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Fondazione</div></div>
+        <div style="background:var(--red);border-radius:8px;padding:28px;text-align:center"><div style="font-size:42px;font-weight:700;color:#fff;letter-spacing:-1px">4.2K+</div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Professionisti</div></div>
+        <div style="background:var(--warm);border:1px solid rgba(11,31,58,.08);border-radius:8px;padding:28px;text-align:center"><div style="font-size:32px;font-weight:700;color:var(--navy);letter-spacing:-.5px">ISO</div><div style="font-size:11px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.1em;margin-top:6px">21001:2019</div></div>
+        <div style="background:var(--warm);border:1px solid rgba(11,31,58,.08);border-radius:8px;padding:28px;text-align:center"><div style="font-size:42px;font-weight:700;color:var(--navy);letter-spacing:-1px">98%</div><div style="font-size:12px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.1em;margin-top:6px">Soddisfazione</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="ani">
+      <p class="eyebrow">Il Nostro Team</p>
+      <h2 class="sec-title">Le persone <span>dietro BLC.</span></h2>
+      <p class="sec-sub">Formatori attivi nel loro settore, non accademici distanti dal mercato reale.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card ani"><div class="team-img" style="background:var(--navy)">AL</div><div class="team-info"><div class="team-name">Anna Luisa Ferrari</div><div class="team-role">Direttrice & Fondatrice</div><p class="team-bio">17 anni di esperienza nella formazione professionale in Ticino. Esperta di pedagogia aziendale e sviluppo organizzativo.</p></div></div>
+      <div class="team-card ani"><div class="team-img" style="background:var(--red)">MB</div><div class="team-info"><div class="team-name">Marco Bernasconi</div><div class="team-role">Responsabile Formazione</div><p class="team-bio">Specialista in AI applicata al business e gestione del cambiamento. Consulente aziendale per PMI svizzere.</p></div></div>
+      <div class="team-card ani"><div class="team-img" style="background:var(--steel)">SF</div><div class="team-info"><div class="team-name">Sara Fontana</div><div class="team-role">Docente Senior — Lingue</div><p class="team-bio">Linguista e formatrice con 12 anni di esperienza nell'insegnamento del Business English e Deutsch per aziende.</p></div></div>
+      <div class="team-card ani"><div class="team-img" style="background:#2d5a1f)">GP</div><div class="team-info"><div class="team-name">Giorgio Pelli</div><div class="team-role">Docente — Finanza & Contabilità</div><p class="team-bio">CFO in attività, porta in aula l'esperienza diretta di gestione finanziaria di PMI ticinesi e aziende internazionali.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff">
+    <div class="ani">
+      <p class="eyebrow">La Nostra Storia</p>
+      <h2 class="sec-title">Una storia di <span>crescita.</span></h2>
+    </div>
+    <div class="timeline ani" style="max-width:640px;margin-top:40px">
+      <div class="tl-item"><div class="tl-dot">07</div><div class="tl-content"><div class="tl-year">2007</div><h4>Fondazione a Lugano</h4><p>BLC nasce con i primi corsi di lingue professionali e contabilità per PMI del Canton Ticino.</p></div></div>
+      <div class="tl-item"><div class="tl-dot">12</div><div class="tl-content"><div class="tl-year">2012</div><h4>Espansione dell'offerta</h4><p>Lancio dei corsi di gestione crisi e leadership. Superati i 1.000 professionisti formati.</p></div></div>
+      <div class="tl-item"><div class="tl-dot">18</div><div class="tl-content"><div class="tl-year">2018</div><h4>Certificazione ISO 21001</h4><p>Prima certificazione ISO 21001:2019 ottenuta. Riconoscimento internazionale della qualità formativa.</p></div></div>
+      <div class="tl-item"><div class="tl-dot">22</div><div class="tl-content"><div class="tl-year">2022</div><h4>AI entra in aula</h4><p>Lancio del primo corso AI per Professionisti in Ticino. Risposta immediata del mercato con liste d'attesa.</p></div></div>
+      <div class="tl-item"><div class="tl-dot">25</div><div class="tl-content"><div class="tl-year">2025</div><h4>BLC oggi</h4><p>Oltre 4.200 professionisti formati, nuovo brand identity e programmi aggiornati per il mercato digitale.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="ani">
+      <p class="eyebrow">I Nostri Valori</p>
+      <h2 class="sec-title">Quello in cui <span>crediamo.</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card ani"><div class="value-icon">🎯</div><div class="value-title">Praticità prima di tutto</div><p class="value-desc">Ogni contenuto deve essere applicabile nel lavoro reale entro 24 ore dalla formazione. Niente teoria sterile.</p></div>
+      <div class="value-card ani"><div class="value-icon">🔬</div><div class="value-title">Qualità verificata</div><p class="value-desc">La certificazione ISO 21001:2019 garantisce processi, contenuti e valutazioni secondo standard internazionali.</p></div>
+      <div class="value-card ani"><div class="value-icon">🤝</div><div class="value-title">Relazioni durature</div><p class="value-desc">Non cerchiamo clienti di una volta. Costruiamo partnership formative a lungo termine con aziende e professionisti.</p></div>
+      <div class="value-card ani"><div class="value-icon">🌱</div><div class="value-title">Aggiornamento continuo</div><p class="value-desc">I nostri programmi evolvono costantemente. L'AI nei corsi non è una moda: è la risposta al mercato del lavoro reale.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Lavora con noi.</h2>
+    <p>Sei un formatore attivo nel tuo settore? Collaboriamo con professionisti che vogliono trasferire la loro esperienza in aula.</p>
+    <a class="btn-white" onclick="nav('contatti')">Contattaci →</a>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-logo">B<span>L</span>C</div><p class="footer-desc">Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007.</p><span class="footer-iso">ISO 21001:2019 Certified</span></div>
+      <div class="footer-col"><h4>Navigazione</h4><ul><li><a onclick="nav('home')">Home</a></li><li><a onclick="nav('corsi')">Corsi</a></li><li><a onclick="nav('aziende')">Aziende</a></li><li><a onclick="nav('contatti')">Contatti</a></li></ul></div>
+      <div class="footer-col"><h4>Contatti</h4>
+        <div class="fci"><span class="fci-icon">✉</span><div class="fci-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">📞</span><div class="fci-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div>
+        <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">Via P. F. Mola n. 11, CH-6877 Coldrerio</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 BLC Business Learning Centre SA</p><p>Lugano, Canton Ticino · ISO 21001:2019</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════ PAGE: CONTATTI ═══════════ -->
+<div class="page" id="page-contatti">
+  <div class="page-hero">
+    <div class="page-hero-vbar"></div>
+    <p class="eyebrow" style="color:var(--red)">Siamo qui per te</p>
+    <h1>Scrivici o <span>chiamaci.</span></h1>
+    <p>Rispondiamo entro 24 ore. Per iscrizioni ai corsi, proposte B2B o qualsiasi informazione.</p>
+  </div>
+
+  <section class="section" style="background:var(--warm)">
+    <div class="contatti-layout">
+      <div>
+        <div class="contact-info-block ani">
+          <h3>Recapiti</h3>
+          <div class="ci-item"><div class="ci-icon">✉</div><div><div class="ci-label">Email</div><div class="ci-value"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div></div>
+          <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Telefono</div><div class="ci-value"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div></div>
+          <div class="ci-item"><div class="ci-icon">🌐</div><div><div class="ci-label">Sito web</div><div class="ci-value"><a href="https://blc-sa.ch" target="_blank">blc-sa.ch</a></div></div></div>
+        </div>
+        <div class="contact-info-block ani">
+          <h3>Sede</h3>
+          <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Indirizzo</div><div class="ci-value">Via P. F. Mola n. 11<br>CH-6877 Coldrerio<br>Canton Ticino, Svizzera</div></div></div>
+        </div>
+        <div class="contact-info-block ani">
+          <h3>Orari di risposta</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+            <div style="background:#fff;border-radius:6px;border:1px solid rgba(11,31,58,.08);padding:14px"><div style="font-size:11px;color:var(--slate);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Lun – Ven</div><div style="font-size:15px;font-weight:600;color:var(--navy)">08:30 – 17:30</div></div>
+            <div style="background:#fff;border-radius:6px;border:1px solid rgba(11,31,58,.08);padding:14px"><div style="font-size:11px;color:var(--slate);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Risposta email</div><div style="font-size:15px;font-weight:600;color:var(--navy)">Entro 24h</div></div>
+          </div>
+        </div>
+        <div class="map-placeholder ani">
+          <div style="font-size:32px">📍</div>
+          <p>Via P. F. Mola n. 11, Coldrerio</p>
+          <a href="https://maps.google.com/?q=Coldrerio+Ticino+Switzerland" target="_blank" class="btn-outline" style="font-size:13px;padding:8px 18px;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.25)">Apri in Google Maps →</a>
+        </div>
+      </div>
+
+      <div class="form-card ani">
+        <h3>Inviaci un messaggio</h3>
+        <p>Compila il modulo per iscrizioni, informazioni sui corsi o proposte di collaborazione aziendale.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Nome</label><input type="text" placeholder="Mario" id="f-nome"></div>
+          <div class="form-group"><label>Cognome</label><input type="text" placeholder="Rossi" id="f-cognome"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="mario.rossi@azienda.ch" id="f-email"></div>
+        <div class="form-group"><label>Telefono (opzionale)</label><input type="tel" placeholder="+41 91 000 00 00" id="f-tel"></div>
+        <div class="form-group">
+          <label>Oggetto della richiesta</label>
+          <select id="f-oggetto">
+            <option value="">Seleziona...</option>
+            <option>Iscrizione a un corso</option>
+            <option>Informazioni sui corsi</option>
+            <option>Formazione aziendale B2B</option>
+            <option>Corso personalizzato</option>
+            <option>Collaborazione docente</option>
+            <option>Altro</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Messaggio</label><textarea placeholder="Descrivi la tua richiesta..." id="f-msg"></textarea></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;display:flex;align-items:center;gap:8px" onclick="submitForm()">Invia messaggio →</button>
+        <div class="form-success" id="formSuccess">
+          <div style="font-size:28px;margin-bottom:10px">✅</div>
+          <div style="font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px">Messaggio inviato!</div>
+          <div style="font-size:14px;color:var(--slate)">Ti risponderemo entro 24 ore all'indirizzo email indicato.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">24h</div><div class="stat-label">Tempo di risposta</div></div>
+    <div class="stat-item"><div class="stat-num">17+</div><div class="stat-label">Anni nel settore</div></div>
+    <div class="stat-item"><div class="stat-num">4.2K+</div><div class="stat-label">Professionisti formati</div></div>
+    <div class="stat-item"><div class="stat-num">ISO</div><div class="stat-label">21001:2019 Certificato</div></div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-logo">B<span>L</span>C</div><p class="footer-desc">Business Learning Centre SA — formazione professionale certificata a Lugano dal 2007.</p><span class="footer-iso">ISO 21001:2019 Certified</span></div>
+      <div class="footer-col"><h4>Navigazione</h4><ul><li><a onclick="nav('home')">Home</a></li><li><a onclick="nav('corsi')">Corsi</a></li><li><a onclick="nav('aziende')">Aziende</a></li><li><a onclick="nav('chisiamo')">Chi siamo</a></li></ul></div>
+      <div class="footer-col"><h4>Contatti</h4>
+        <div class="fci"><span class="fci-icon">✉</span><div class="fci-text"><a href="mailto:training@blc-sa.ch">training@blc-sa.ch</a></div></div>
+        <div class="fci"><span class="fci-icon">📞</span><div class="fci-text"><a href="tel:+41912105767">+41 91 210 57 67</a></div></div>
+        <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">Via P. F. Mola n. 11, CH-6877 Coldrerio</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 BLC Business Learning Centre SA</p><p>Lugano, Canton Ticino · ISO 21001:2019</p></div>
+  </footer>
+</div>
+
+<script>
+const pages = ['home','corsi','aziende','chisiamo','contatti'];
+const navMap = {corsi:'nl-corsi',aziende:'nl-aziende',chisiamo:'nl-chisiamo',contatti:'nl-contatti'};
+
+function nav(id){
+  pages.forEach(p=>{
+    document.getElementById('page-'+p).classList.remove('active');
+  });
+  document.getElementById('page-'+id).classList.add('active');
+  Object.values(navMap).forEach(nl=>document.getElementById(nl)&&document.getElementById(nl).classList.remove('active'));
+  if(navMap[id]) document.getElementById(navMap[id]).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>observeAni(),100);
+}
+
+function openMob(){document.getElementById('mobNav').classList.add('open')}
+function closeMob(){document.getElementById('mobNav').classList.remove('open')}
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'),i*80);
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+
+function observeAni(){
+  document.querySelectorAll('.page.active .ani').forEach(el=>{
+    if(!el.classList.contains('in')) observer.observe(el);
+  });
+}
+observeAni();
+
+function filterCorsi(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.corso-full-card').forEach(c=>{
+    c.style.display = (cat==='tutti'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+function submitForm(){
+  const nome=document.getElementById('f-nome').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!nome||!email||!msg){
+    alert('Per favore compila almeno nome, email e messaggio.');
+    return;
+  }
+  document.getElementById('formSuccess').classList.add('show');
+  ['f-nome','f-cognome','f-email','f-tel','f-msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-oggetto').value='';
+}
+</script>
+</body>
+</html>
